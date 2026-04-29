@@ -136,7 +136,7 @@ def test_company_matching_openai_uses_model_from_settings(session, settings, mon
                 output_text=json.dumps(
                     {
                         "match_id": 1,
-                        "confidence": 0.99,
+                        "confidence": 1.0,
                         "reasoning": "Matched the best candidate.",
                     }
                 )

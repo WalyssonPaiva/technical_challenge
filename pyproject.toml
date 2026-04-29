@@ -1,7 +1,38 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "white-guy-challenge"
 version = "0.1.0"
-description = "Add your description here"
+description = "FastAPI backend for CRM synchronization challenge"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+  "alembic>=1.14.0",
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "openai>=1.0.0",
+  "pydantic-settings>=2.7.0",
+  "rapidfuzz>=3.10.0",
+  "sqlalchemy>=2.0.36",
+  "typer>=0.15.0",
+  "uvicorn>=0.34.0",
+  "psycopg[binary]>=3.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+white-guy-api = "app.main:run"
+white-guy-sync = "app.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

@@ -1,0 +1,35 @@
+from functools import lru_cache
+
+from pydantic import AliasChoices, Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_prefix="APP_",
+        extra="ignore",
+    )
+
+    app_name: str = "white-guy-challenge"
+    database_url: str = Field(
+        default="postgresql+psycopg://postgres:postgres@localhost:5432/white_guy_challenge",
+        validation_alias=AliasChoices("DATABASE_URL", "APP_DATABASE_URL"),
+    )
+    external_api_base_url: str = "http://localhost:8001/v1"
+    external_api_token: str | None = "demo-key-123"
+    external_api_timeout_seconds: float = 10.0
+    external_api_page_size: int = 50
+    company_match_auto_threshold: float = 0.93
+    company_match_review_threshold: float = 0.75
+    llm_model_name: str = "gpt-5.4-mini"
+    openai_api_key: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("OPENAI_API_KEY", "APP_OPENAI_API_KEY"),
+    )
+    llm_cache_ttl_seconds: int = 60 * 60 * 24
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()

@@ -29,8 +29,35 @@ services:
     command: >
       sh -c "alembic upgrade head &&
              uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
     ports:
       - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./technical-challenge-frontend
+      dockerfile: Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      LOCAL_API_BASE_URL: http://api:8000/api/v1
+      MOCK_API_BASE_URL: http://host.docker.internal:8001/v1
+      MOCK_API_BEARER_TOKEN: ${APP_EXTERNAL_API_TOKEN:-demo-key-123}
+    ports:
+      - "3000:3000"
     restart: unless-stopped
 
   sync:

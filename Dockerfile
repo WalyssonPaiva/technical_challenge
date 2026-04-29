@@ -10,9 +10,10 @@ WORKDIR /app
 COPY pyproject.toml README.md alembic.ini ./
 COPY main.py ./
 COPY app ./app
+COPY tests ./tests
 
 RUN python -m pip install --upgrade pip setuptools wheel \
-    && python -m pip install --no-build-isolation .
+    && python -m pip install --no-build-isolation ".[dev]"
 
 EXPOSE 8000
 

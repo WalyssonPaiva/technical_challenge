@@ -6,6 +6,6 @@ __pycache__
 *.pyc
 *.pyo
 *.pyd
-tests
 prompt1.txt
 prompt2.txt
+technical-challenge-frontend

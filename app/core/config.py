@@ -12,9 +12,9 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "white-guy-challenge"
+    app_name: str = "technical_challenge"
     database_url: str = Field(
-        default="postgresql+psycopg://postgres:postgres@localhost:5432/white_guy_challenge",
+        default="postgresql+psycopg://postgres:postgres@localhost:5432/technical_challenge",
         validation_alias=AliasChoices("database_url", "DATABASE_URL", "APP_DATABASE_URL"),
     )
     external_api_base_url: str = "http://localhost:8001/v1"

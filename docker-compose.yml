@@ -1,8 +1,10 @@
+name: technical_challenge
+
 services:
   db:
     image: postgres:16
     environment:
-      POSTGRES_DB: white_guy_challenge
+      POSTGRES_DB: technical_challenge
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
@@ -10,7 +12,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d white_guy_challenge"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d technical_challenge"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -25,7 +27,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      APP_DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/white_guy_challenge
+      APP_DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/technical_challenge
     command: >
       sh -c "alembic upgrade head &&
              uvicorn app.main:app --host 0.0.0.0 --port 8000"
@@ -70,8 +72,8 @@ services:
       db:
         condition: service_healthy
     environment:
-      APP_DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/white_guy_challenge
-    entrypoint: ["white-guy-sync"]
+      APP_DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/technical_challenge
+    entrypoint: ["technical_challenge_sync"]
     command: ["sync", "--no-llm"]
     profiles: ["tools"]
 

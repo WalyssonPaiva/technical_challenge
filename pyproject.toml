@@ -3,9 +3,9 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "white-guy-challenge"
+name = "technical_challenge"
 version = "0.1.0"
-description = "FastAPI backend for CRM synchronization challenge"
+description = "FastAPI backend for the technical challenge CRM synchronization project"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -27,8 +27,8 @@ dev = [
 ]
 
 [project.scripts]
-white-guy-api = "app.main:run"
-white-guy-sync = "app.cli:main"
+technical_challenge_api = "app.main:run"
+technical_challenge_sync = "app.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["app*"]

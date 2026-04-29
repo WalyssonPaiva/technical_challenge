@@ -1,6 +1,6 @@
 # Technical Challenge Frontend
 
-Minimal Next.js frontend for the sync backend in `white_guy_challenge`.
+Minimal Next.js frontend for the sync backend in `technical_challenge`.
 
 ## Env
 
@@ -42,3 +42,4 @@ Open `http://localhost:3000`.
 - Local API calls also go through a small proxy so the browser does not depend on CORS setup.
 - Local API pagination uses page/limit.
 - Mock CRM pagination uses its cursor response shape.
+

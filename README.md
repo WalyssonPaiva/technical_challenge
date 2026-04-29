@@ -1,4 +1,4 @@
-# White Guy Challenge
+# Technical Challenge
 
 FastAPI + PostgreSQL backend with a small Next.js frontend for managing local records, inspecting the mock CRM side, and triggering full bidirectional sync runs.
 
@@ -240,4 +240,5 @@ These are the main approaches I considered earlier and then dropped or simplifie
 
 Initial planning started with `gpt-5.4` using `xhigh` reasoning in planning mode.
 
-Detailed workflow notes are intentionally kept out of this README and live in [AI_TOOL_WORKFLOW.md](/C:/Users/walys/Documents/projects/white_guy_challenge/AI_TOOL_WORKFLOW.md).
+Detailed workflow notes are intentionally kept out of this README and live in [AI_TOOL_WORKFLOW.md](AI_TOOL_WORKFLOW.md).
+

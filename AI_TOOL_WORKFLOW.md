@@ -398,7 +398,7 @@ I’m adding container orchestration around the backend as it exists now: first 
 • Running Get-Content pyproject.toml
 
 • Ran Get-Content .env.example
-  └ APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/white_guy_challenge
+  └ APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/technical_challenge
     APP_EXTERNAL_API_BASE_URL=https://example-crm.local/api
     … +19 lines (ctrl + t to view transcript)
     terminal
@@ -481,7 +481,7 @@ I’m adding container orchestration around the backend as it exists now: first 
      2 +  db:
      3 +    image: postgres:16
      4 +    environment:
-     5 +      POSTGRES_DB: white_guy_challenge
+     5 +      POSTGRES_DB: technical_challenge
      6 +      POSTGRES_USER: postgres
      7 +      POSTGRES_PASSWORD: postgres
      8 +    ports:
@@ -489,7 +489,7 @@ I’m adding container orchestration around the backend as it exists now: first 
     10 +    volumes:
     11 +      - postgres_data:/var/lib/postgresql/data
     12 +    healthcheck:
-    13 +      test: ["CMD-SHELL", "pg_isready -U postgres -d white_guy_challenge"]
+    13 +      test: ["CMD-SHELL", "pg_isready -U postgres -d technical_challenge"]
     14 +      interval: 5s
     15 +      timeout: 5s
     16 +      retries: 10
@@ -502,7 +502,7 @@ I’m adding container orchestration around the backend as it exists now: first 
     23 +      db:
     24 +        condition: service_healthy
     25 +    environment:
-    26 +      APP_DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/white_guy_challenge
+    26 +      APP_DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/technical_challenge
     27 +      APP_EXTERNAL_API_BASE_URL: ${APP_EXTERNAL_API_BASE_URL:-https://example-crm.local/api}
     28 +      APP_EXTERNAL_API_TOKEN: ${APP_EXTERNAL_API_TOKEN:-replace-me}
     29 +      APP_LLM_ENABLED: ${APP_LLM_ENABLED:-false}
@@ -519,7 +519,7 @@ I’m adding container orchestration around the backend as it exists now: first 
     43 +      db:
     44 +        condition: service_healthy
     45 +    environment:
-    46 +      APP_DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/white_guy_challenge
+    46 +      APP_DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/technical_challenge
     47 +      APP_EXTERNAL_API_BASE_URL: ${APP_EXTERNAL_API_BASE_URL:-https://example-crm.local/api}
     48 +      APP_EXTERNAL_API_TOKEN: ${APP_EXTERNAL_API_TOKEN:-replace-me}
     49 +      APP_LLM_ENABLED: ${APP_LLM_ENABLED:-false}
@@ -532,7 +532,7 @@ I’m adding container orchestration around the backend as it exists now: first 
 • Running .\.venv\Scripts\python -m pytest
 
 • Ran docker compose config
-  └ name: white_guy_challenge
+  └ name: technical_challenge
     services:
     … +62 lines (ctrl + t to view transcript)
          | The predictive suggestion feature cannot be enabled because the console output doesn't support virtual terminal processing or it's
@@ -550,7 +550,7 @@ I’m adding container orchestration around the backend as it exists now: first 
 • The base stack validates. I’m doing one extra check with the optional sync profile enabled so I know the CLI service is shaped correctly too.
 
 • Ran docker compose --profile tools config
-  └ name: white_guy_challenge
+  └ name: technical_challenge
     services:
     … +84 lines (ctrl + t to view transcript)
          | The predictive suggestion feature cannot be enabled because the console output doesn't support virtual terminal processing or it's
@@ -569,10 +569,10 @@ I’m adding container orchestration around the backend as it exists now: first 
 
 ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-• Created /C:/Users/walys/Documents/projects/white_guy_challenge/docker-compose.yml for a practical local stack: db on Postgres 16, api built
+• Created /C:/Users/walys/Documents/projects/technical_challenge/docker-compose.yml for a practical local stack: db on Postgres 16, api built
   from the repo and started only after Postgres is healthy, and an optional profiled sync service that runs the same CLI in-container. To
-  support that, I also added /C:/Users/walys/Documents/projects/white_guy_challenge/Dockerfile and /C:/Users/walys/Documents/projects/
-  white_guy_challenge/.dockerignore, and documented the commands in /C:/Users/walys/Documents/projects/white_guy_challenge/README.md.
+  support that, I also added /C:/Users/walys/Documents/projects/technical_challenge/Dockerfile and /C:/Users/walys/Documents/projects/
+  technical_challenge/.dockerignore, and documented the commands in /C:/Users/walys/Documents/projects/technical_challenge/README.md.
 
   Use docker compose up --build to start the API and database. For the CLI sync path, use docker compose --profile tools run --rm sync sync
   --no-llm.
@@ -687,7 +687,7 @@ Let's work on the --no-llm flag. Some entities (only Companies) may have silent 
 • Running Get-ChildItem -Force | Select-Object Name
 
 • Ran if (Test-Path .env) { Get-Content .env }
-  └ APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/white_guy_challenge
+  └ APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/technical_challenge
     APP_EXTERNAL_API_BASE_URL=http://localhost:8002
     … +17 lines (ctrl + t to view transcript)
          |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1194,7 +1194,7 @@ Let's work on the --no-llm flag. Some entities (only Companies) may have silent 
     … +27 lines (ctrl + t to view transcript)
          |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
          | The predictive suggestion feature cannot be enabled because the console output doesn't support virtual terminal processing or it's redirected.
-  └ APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/white_guy_challenge
+  └ APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/technical_challenge
     APP_EXTERNAL_API_BASE_URL=http://localhost:8002
     … +17 lines (ctrl + t to view transcript)
          |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1203,7 +1203,7 @@ Let's work on the --no-llm flag. Some entities (only Companies) may have silent 
          | The predictive suggestion feature cannot be enabled because the console output doesn't support virtual terminal processing or it's redirected.
 
 • Ran Get-Content .env.example
-  └ APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/white_guy_challenge
+  └ APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/technical_challenge
     APP_EXTERNAL_API_BASE_URL=http://localhost:8001/v1
     … +12 lines (ctrl + t to view transcript)
          |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1383,7 +1383,7 @@ Let's work on the --no-llm flag. Some entities (only Companies) may have silent 
     11 +OPENAI_API_KEY=
 
 • Edited .env (+6 -13)
-     1  APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/white_guy_challenge
+     1  APP_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/technical_challenge
      2 -APP_EXTERNAL_API_BASE_URL=http://localhost:8002
      3 -APP_EXTERNAL_API_TOKEN=replace-me
      2 +APP_EXTERNAL_API_BASE_URL=http://localhost:8001/v1
@@ -1618,18 +1618,18 @@ Let's work on the --no-llm flag. Some entities (only Companies) may have silent 
 
 • Implemented the --no-llm Company duplicate flow in the actual sync path.
 
-  In /C:/Users/walys/Documents/projects/white_guy_challenge/app/services/matching/service.py, unmatched remote Companies now do a second lookup by name
+  In /C:/Users/walys/Documents/projects/technical_challenge/app/services/matching/service.py, unmatched remote Companies now do a second lookup by name
   similarity, not just external_id. On PostgreSQL it uses pg_trgm to fetch top local candidates; in tests/SQLite it falls back to fuzzy scoring. The matcher
   now has three confidence bands: high -> match/merge, medium -> needs_review, low -> create new row. When no_llm=false, it will call OpenAI with
   APP_LLM_MODEL_NAME and the JSON-schema response you asked for; if OPENAI_API_KEY is missing or the SDK is unavailable, it falls back automatically to the
-  deterministic path. I also added suffix-aware company-name normalization in /C:/Users/walys/Documents/projects/white_guy_challenge/app/core/normalize.py so
+  deterministic path. I also added suffix-aware company-name normalization in /C:/Users/walys/Documents/projects/technical_challenge/app/core/normalize.py so
   cases like ACME Corporation, Inc. vs Acme Corp are treated as candidates instead of unrelated names.
 
-  I wired the config and envs in /C:/Users/walys/Documents/projects/white_guy_challenge/app/core/config.py, /C:/Users/walys/Documents/projects/
-  white_guy_challenge/.env, /C:/Users/walys/Documents/projects/white_guy_challenge/.env.example, and added the SDK dependency in /C:/Users/walys/Documents/
-  projects/white_guy_challenge/pyproject.toml. The behavior is covered in /C:/Users/walys/Documents/projects/white_guy_challenge/tests/test_matching.py and /
-  C:/Users/walys/Documents/projects/white_guy_challenge/tests/test_sync_service.py, including deterministic review without LLM, cached LLM decisions, and a
-  full sync merge into an existing local Company instead of creating a duplicate row. I updated /C:/Users/walys/Documents/projects/white_guy_challenge/
+  I wired the config and envs in /C:/Users/walys/Documents/projects/technical_challenge/app/core/config.py, /C:/Users/walys/Documents/projects/
+  technical_challenge/.env, /C:/Users/walys/Documents/projects/technical_challenge/.env.example, and added the SDK dependency in /C:/Users/walys/Documents/
+  projects/technical_challenge/pyproject.toml. The behavior is covered in /C:/Users/walys/Documents/projects/technical_challenge/tests/test_matching.py and /
+  C:/Users/walys/Documents/projects/technical_challenge/tests/test_sync_service.py, including deterministic review without LLM, cached LLM decisions, and a
+  full sync merge into an existing local Company instead of creating a duplicate row. I updated /C:/Users/walys/Documents/projects/technical_challenge/
   README.md to document the fallback and envs.
 
   Verification: .\.venv\Scripts\python -m pytest passes with 13 passed. I also installed openai into the local venv, but I did not run a live OpenAI request
@@ -1874,7 +1874,7 @@ Create a frontend for this API with minimal style. First page should have two si
   └ ~\Documents\projects\technical-challenge\README.md (+44 -0)
      1 +# Technical Challenge Frontend
      2 +
-     3 +Minimal Next.js frontend for the sync backend in `white_guy_challenge`.
+     3 +Minimal Next.js frontend for the sync backend in `technical_challenge`.
      4 +
      5 +## Env
      6 +

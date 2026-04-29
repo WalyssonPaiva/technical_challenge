@@ -16,7 +16,7 @@ async def lifespan(_: FastAPI):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="White Guy Challenge Backend", lifespan=lifespan)
+    app = FastAPI(title="Technical Challenge Backend", lifespan=lifespan)
     app.include_router(health_router)
     app.include_router(entities_router)
     app.include_router(sync_router, prefix="/api/v1")

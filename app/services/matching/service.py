@@ -43,19 +43,52 @@ class CompanyMatcher:
 
     def match(self, session: Session, remote: dict[str, Any], *, use_llm: bool) -> MatchDecision:
         candidates = self._find_candidates(session, remote)
+        remote_name = self._remote_label(remote)
         if not candidates:
+            logger.info("Company matching found no candidates remote_name=%s use_llm=%s", remote_name, use_llm)
             return MatchDecision(decision="create", reason="No matching local company found.")
 
         fallback = self._fallback_decision(candidates)
+        logger.info(
+            "Company matching candidate scan remote_name=%s use_llm=%s candidate_count=%s top_score=%.4f fallback_decision=%s",
+            remote_name,
+            use_llm,
+            len(candidates),
+            candidates[0]["score"],
+            fallback.decision,
+        )
         if not use_llm:
+            logger.info(
+                "Company matching is using deterministic fallback because no_llm is enabled remote_name=%s",
+                remote_name,
+            )
             return fallback
         if not self.settings.openai_api_key:
+            logger.warning(
+                "Company matching is skipping OpenAI because OPENAI_API_KEY is not configured remote_name=%s model=%s",
+                remote_name,
+                self.settings.llm_model_name,
+            )
             return fallback
 
         llm_result = self._load_or_run_llm_decision(session, remote, candidates)
         if llm_result is None:
+            logger.warning(
+                "Company matching fell back to deterministic decision after OpenAI was unavailable remote_name=%s model=%s",
+                remote_name,
+                self.settings.llm_model_name,
+            )
             return fallback
-        return self._decision_from_llm_result(llm_result, candidates)
+        decision = self._decision_from_llm_result(llm_result, candidates)
+        logger.info(
+            "Company matching used OpenAI decision remote_name=%s model=%s decision=%s confidence=%.4f reason=%s",
+            remote_name,
+            self.settings.llm_model_name,
+            decision.decision,
+            decision.confidence,
+            self._truncate_reason(decision.reason),
+        )
+        return decision
 
     def _load_or_run_llm_decision(
         self,
@@ -63,6 +96,7 @@ class CompanyMatcher:
         remote: dict[str, Any],
         candidates: list[dict[str, Any]],
     ) -> dict[str, Any] | None:
+        remote_name = self._remote_label(remote)
         if self.llm_decider is None:
             self.llm_decider = self._build_openai_llm_decider()
         if self.llm_decider is None:
@@ -86,13 +120,38 @@ class CompanyMatcher:
             )
         )
         if cache is not None:
+            logger.info(
+                "Company matching is using cached OpenAI decision remote_name=%s model=%s candidate_count=%s",
+                remote_name,
+                self.settings.llm_model_name,
+                len(candidates),
+            )
             return cache.decision_payload
 
         try:
+            logger.info(
+                "Calling OpenAI company matcher remote_name=%s model=%s candidate_count=%s",
+                remote_name,
+                self.settings.llm_model_name,
+                len(candidates),
+            )
             llm_result = self.llm_decider(remote, candidates)
         except Exception as exc:  # pragma: no cover - network/runtime path
-            logger.warning("LLM company matching failed, falling back to deterministic matching: %s", exc)
+            logger.warning(
+                "OpenAI company matching failed remote_name=%s model=%s error=%s",
+                remote_name,
+                self.settings.llm_model_name,
+                exc,
+            )
             return None
+        logger.info(
+            "OpenAI company matcher returned remote_name=%s model=%s match_id=%s confidence=%s reasoning=%s",
+            remote_name,
+            self.settings.llm_model_name,
+            llm_result.get("match_id"),
+            llm_result.get("confidence"),
+            self._truncate_reason(str(llm_result.get("reasoning", ""))),
+        )
         cache = CompanyMatchCache(
             cache_key=cache_key,
             model_name=self.settings.llm_model_name,
@@ -101,6 +160,12 @@ class CompanyMatcher:
         )
         session.add(cache)
         session.commit()
+        logger.info(
+            "Cached OpenAI company decision remote_name=%s model=%s ttl_seconds=%s",
+            remote_name,
+            self.settings.llm_model_name,
+            self.settings.llm_cache_ttl_seconds,
+        )
         return llm_result
 
     def _find_candidates(self, session: Session, remote: dict[str, Any]) -> list[dict[str, Any]]:
@@ -333,6 +398,11 @@ class CompanyMatcher:
             logger.warning("OpenAI SDK is unavailable, falling back to deterministic matching: %s", exc)
             return None
 
+        logger.info(
+            "Initializing OpenAI company matcher model=%s api_key_configured=%s",
+            self.settings.llm_model_name,
+            bool(self.settings.openai_api_key),
+        )
         client = OpenAI(api_key=self.settings.openai_api_key)
 
         def decide(remote: dict[str, Any], candidates: list[dict[str, Any]]) -> dict[str, Any]:
@@ -403,3 +473,15 @@ class CompanyMatcher:
             return json.loads(output_text)
 
         return decide
+
+    @staticmethod
+    def _remote_label(remote: dict[str, Any]) -> str:
+        name = normalize_text(remote.get("name")) or ""
+        return name or str(remote.get("id") or "unknown")
+
+    @staticmethod
+    def _truncate_reason(reason: str, limit: int = 180) -> str:
+        normalized = " ".join(reason.split())
+        if len(normalized) <= limit:
+            return normalized
+        return f"{normalized[: limit - 3]}..."

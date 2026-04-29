@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import AliasChoices, Field
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,6 +28,30 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("OPENAI_API_KEY", "APP_OPENAI_API_KEY"),
     )
     llm_cache_ttl_seconds: int = 60 * 60 * 24
+
+    @field_validator("llm_model_name", mode="before")
+    @classmethod
+    def normalize_llm_model_name(cls, value: str | None) -> str:
+        if value is None:
+            return "gpt-5.4-mini"
+        normalized = value.strip()
+        return normalized or "gpt-5.4-mini"
+
+    @field_validator("openai_api_key", mode="before")
+    @classmethod
+    def normalize_openai_api_key(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        normalized = value.strip()
+        if not normalized:
+            return None
+
+        for prefix in ("OPENAI_API_KEY=", "APP_OPENAI_API_KEY=", "AI__OPENAI_API_KEY="):
+            if normalized.startswith(prefix):
+                normalized = normalized.removeprefix(prefix).strip()
+                break
+
+        return normalized or None
 
 
 @lru_cache(maxsize=1)
